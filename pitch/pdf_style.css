@@ -1,0 +1,232 @@
+/* ── Modern PDF stylesheet for MARIO_STRATEGY_EXPLAINER ── */
+
+@page {
+    size: A4;
+    margin: 1.2cm 1.2cm 1.2cm 1.2cm;   /* narrow but readable */
+
+    @bottom-center {
+        content: counter(page);
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        font-size: 9pt;
+        color: #888;
+    }
+}
+
+/* ── Base typography ── */
+body {
+    font-family: "Inter", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: #1a1a1a;
+    max-width: 100%;
+}
+
+/* ── Headings ── */
+h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #111;
+    border-bottom: 2.5px solid #2563eb;
+    padding-bottom: 0.25em;
+    margin-top: 1.2em;
+    margin-bottom: 0.5em;
+    page-break-after: avoid;
+}
+
+h2 {
+    font-size: 16pt;
+    font-weight: 600;
+    color: #1e3a5f;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 0.2em;
+    margin-top: 1.5em;
+    margin-bottom: 0.4em;
+    page-break-after: avoid;
+}
+
+h3 {
+    font-size: 12.5pt;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 1.2em;
+    margin-bottom: 0.3em;
+    page-break-after: avoid;
+}
+
+h4 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 1em;
+    margin-bottom: 0.2em;
+    page-break-after: avoid;
+}
+
+/* ── Paragraphs ── */
+p {
+    margin: 0.4em 0;
+    orphans: 3;
+    widows: 3;
+}
+
+/* ── Links ── */
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* ── Code ── */
+code {
+    font-family: "JetBrains Mono", "Fira Code", "Consolas", "Monaco", monospace;
+    font-size: 9pt;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    padding: 0.1em 0.35em;
+    color: #0f172a;
+}
+
+pre {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #2563eb;
+    border-radius: 4px;
+    padding: 0.7em 1em;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    overflow-x: auto;
+    page-break-inside: avoid;
+    margin: 0.6em 0;
+}
+
+pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+}
+
+/* ── Markdown tables ── */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.6em 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+}
+
+th {
+    background: #1e3a5f;
+    color: #fff;
+    font-weight: 600;
+    padding: 0.45em 0.6em;
+    text-align: left;
+    border: 1px solid #1e3a5f;
+}
+
+td {
+    padding: 0.35em 0.6em;
+    border: 1px solid #e2e8f0;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tr:hover {
+    background: #eef2ff;
+}
+
+/* ── Images ── */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0.8em auto;
+    page-break-inside: avoid;
+}
+
+/* ── Blockquotes ── */
+blockquote {
+    border-left: 3px solid #2563eb;
+    margin: 0.6em 0;
+    padding: 0.3em 0.8em;
+    background: #eff6ff;
+    color: #1e40af;
+    font-style: normal;
+}
+
+blockquote p {
+    margin: 0.2em 0;
+}
+
+/* ── Horizontal rules ── */
+hr {
+    border: none;
+    border-top: 1.5px solid #cbd5e1;
+    margin: 1.5em 0;
+}
+
+/* ── Lists ── */
+ul, ol {
+    margin: 0.3em 0 0.3em 1.2em;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 0.15em;
+}
+
+/* ── Strong/em in context ── */
+strong {
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* ── Definition-like bold starts ("Plain English": …) ── */
+p > strong:first-child {
+    color: #1e3a5f;
+}
+
+/* ── The Part 16 HTML table — override any stacking issues ── */
+table[style] th,
+table[style] td {
+    display: table-cell !important;
+}
+
+/* ── Table of Contents ── */
+#TOC, .toc {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 1em 1.5em;
+    margin: 1em 0;
+    page-break-after: always;
+}
+
+#TOC ul {
+    list-style: none;
+    margin-left: 0;
+}
+
+#TOC li {
+    margin-bottom: 0.3em;
+}
+
+#TOC a {
+    color: #334155;
+    text-decoration: none;
+}
+
+/* ── Page breaks before major sections ── */
+h2 {
+    page-break-before: auto;
+}
+
+/* ── Print-friendly overrides ── */
+@media print {
+    body { color: #000; }
+    a { color: #2563eb; }
+    pre { background: #f5f5f5; }
+}
+.page-break { page-break-before: always; }
